@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  body{margin:0}
+  @keyframes bw-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+  ::placeholder{color:#aa9d7d;font-style:italic}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:#cbb377;border-radius:6px}
+  ::-webkit-scrollbar-track{background:#e7dcc1}
+</style>
+</helmet>
+
+<div style="display:flex;min-height:100vh;background:#e7dcc1;font-family:'EB Garamond',Georgia,serif;color:#2c2718;background-image:radial-gradient(circle at 18% 12%,rgba(163,125,44,.05),transparent 38%),radial-gradient(circle at 85% 80%,rgba(168,85,58,.045),transparent 42%)">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside style="width:258px;flex-shrink:0;position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto;background:#efe6cb;border-right:1px solid #cbb377;box-shadow:inset -8px 0 18px -14px rgba(60,45,15,.4);display:flex;flex-direction:column">
+    <div style="padding:26px 22px 20px;border-bottom:1px solid #d7c79b;text-align:center">
+      <div style="display:flex;align-items:center;justify-content:center;gap:9px;color:#a37d2c;margin-bottom:8px">
+        <div style="height:1px;width:26px;background:#c9ad6a"></div>
+        <div style="width:7px;height:7px;transform:rotate(45deg);background:#a37d2c"></div>
+        <div style="height:1px;width:26px;background:#c9ad6a"></div>
+      </div>
+      <div style="font-family:'Cormorant Garamond';font-weight:700;font-size:29px;line-height:1;color:#2c2718;letter-spacing:.5px">Biblical Wealth</div>
+      <div style="font-size:10.5px;letter-spacing:3px;text-transform:uppercase;color:#a37d2c;margin-top:7px">Stewardship &amp; Wisdom</div>
+    </div>
+    <nav style="padding:14px 0;flex:1">
+      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="6">
+        <button onClick="{{ n.onClick }}" style="{{ n.style }}">
+          <span style="{{ n.labelStyle }}">{{ n.label }}</span>
+          <span style="{{ n.subStyle }}">{{ n.sub }}</span>
+        </button>
+      </sc-for>
+    </nav>
+    <div style="padding:18px 22px 24px;border-top:1px solid #d7c79b;text-align:center">
+      <div style="width:7px;height:7px;transform:rotate(45deg);background:#c9ad6a;margin:0 auto 12px"></div>
+      <p style="margin:0;font-style:italic;font-size:14.5px;line-height:1.5;color:#6b5f44;font-family:'EB Garamond'">&ldquo;The blessing of the LORD, it maketh rich.&rdquo;</p>
+      <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#a37d2c;margin-top:8px">Proverbs 10:22</div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main style="flex:1;min-width:0">
+  <div style="max-width:1140px;margin:0 auto;padding:30px 40px 70px">
+
+    <div style="display:flex;justify-content:flex-end;align-items:center;gap:9px;margin-bottom:14px">
+      <span style="font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:#8a7d60">Currency</span>
+      <select onChange="{{ setCurrency }}" value="{{ currency }}" style="font-family:'EB Garamond',serif;font-size:14px;padding:7px 30px 7px 12px;border:1px solid #cbb377;background:#f5edd6;color:#2c2718;border-radius:2px;outline:none;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#a37d2c 50%),linear-gradient(135deg,#a37d2c 50%,transparent 50%);background-position:calc(100% - 16px) 16px,calc(100% - 11px) 16px;background-size:5px 5px,5px 5px;background-repeat:no-repeat">
+        <option value="USD">$ &nbsp;USD &mdash; US Dollar</option>
+        <option value="GBP">&pound; &nbsp;GBP &mdash; British Pound</option>
+        <option value="EUR">&euro; &nbsp;EUR &mdash; Euro</option>
+        <option value="CAD">$ &nbsp;CAD &mdash; Canadian Dollar</option>
+        <option value="AUD">$ &nbsp;AUD &mdash; Australian Dollar</option>
+        <option value="JPY">&yen; &nbsp;JPY &mdash; Japanese Yen</option>
+        <option value="INR">&#8377; &nbsp;INR &mdash; Indian Rupee</option>
+        <option value="ZAR">R &nbsp;ZAR &mdash; South African Rand</option>
+        <option value="NGN">&#8358; &nbsp;NGN &mdash; Nigerian Naira</option>
+        <option value="BRL">R$ &nbsp;BRL &mdash; Brazilian Real</option>
+      </select>
+    </div>
+
+    <!-- ========== DASHBOARD ========== -->
+    <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
+    <div>
+      <div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#a37d2c;margin-bottom:4px">The Storehouse</div>
+      <h1 style="font-family:'Cormorant Garamond';font-weight:600;font-size:42px;color:#2c2718;margin:0;letter-spacing:.5px">A Faithful Overview</h1>
+      <div style="display:flex;align-items:center;gap:14px;margin:14px 0 24px;color:#c9ad6a">
+        <div style="height:1px;flex:1;background:linear-gradient(90deg,transparent,#c9ad6a)"></div>
+        <div style="width:8px;height:8px;transform:rotate(45deg);background:#a37d2c"></div>
+        <div style="height:1px;flex:1;background:linear-gradient(90deg,#c9ad6a,transparent)"></div>
+      </div>
+
+      <sc-if value="{{ showVerses }}" hint-placeholder-val="{{ true }}">
+      <div style="margin:0 0 26px;padding:20px 26px;background:#f1e6c9;border:1px solid #c9ad6a;box-shadow:0 0 0 3px #e7dcc1,0 0 0 4px #d8bd6e">
+        <span style="float:left;font-family:'Cormorant Garamond';font-weight:700;font-size:62px;line-height:42px;color:#a8553a;margin:4px 14px 0 0;text-shadow:0 1px 0 #f6efda">H</span>
+        <p style="margin:0;font-family:'EB Garamond';font-style:italic;font-size:19.5px;line-height:1.55;color:#4a4126">onour the LORD with thy substance, and with the firstfruits of all thine increase: so shall thy barns be filled with plenty.</p>
+        <div style="clear:both;margin-top:8px;font-size:11.5px;letter-spacing:2.5px;text-transform:uppercase;color:#a37d2c">&mdash; Proverbs 3:9&ndash;10</div>
+      </div>
+      </sc-if>
+
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px">
+        <div style="background:#f5edd6;border:1px solid #cbb377;padding:16px 18px;box-shadow:0 2px 5px rgba(60,45,15,.07)">
+          <div style="font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:#8a7d60">Net Worth</div>
+          <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:33px;color:#2c2718;margin-top:3px">{{ netWorthStr }}</div>
+          <div style="font-size:12.5px;color:#6b5f44">Your storehouse</div>
+        </div>
+        <div style="background:#f5edd6;border:1px solid #cbb377;padding:16px 18px;box-shadow:0 2px 5px rgba(60,45,15,.07)">
+          <div style="font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:#8a7d60">This Month</div>
+          <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:33px;margin-top:3px;color:{{ netColor }}">{{ netStr }}</div>
+          <div style="font-size:12.5px;color:#6b5f44">Income less expense</div>
+        </div>
+        <div style="background:#f5edd6;border:1px solid #cbb377;padding:16px 18px;box-shadow:0 2px 5px rgba(60,45,15,.07)">
+          <div style="font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:#8a7d60">Emergency Fund</div>
+          <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:33px;color:#2c2718;margin-top:3px">{{ emgSavedStr }}</div>
+          <div style="font-size:12.5px;color:#6b5f44">{{ emgPct }}% of refuge</div>
+        </div>
+        <div style="background:#f5edd6;border:1px solid #cbb377;padding:16px 18px;box-shadow:0 2px 5px rgba(60,45,15,.07)">
+          <div style="font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:#8a7d60">Total Debt</div>
+          <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:33px;color:#a8553a;margin-top:3px">{{ debtTotalStr }}</div>
+          <div style="font-size:12.5px;color:#6b5f44">{{ debtCount }} obligations</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:22px">
+        <!-- LEFT -->
+        <div style="display:flex;flex-direction:column;gap:22px">
+          <div style="background:#f5edd6;border:1px solid #cbb377;padding:22px 24px;box-shadow:0 2px 6px rgba(60,45,15,.08)">
+            <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:23px;color:#2c2718;margin-bottom:4px">Allocation of the Storehouse</div>
+            <div style="font-size:13.5px;color:#6b5f44;margin-bottom:18px;font-style:italic">&ldquo;She bringeth her food from afar.&rdquo; &mdash; how your provision is gathered</div>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px"><span style="color:#4a4126">Emergency Refuge</span><span style="font-family:'Cormorant Garamond';font-weight:600;color:#2c2718">{{ storeEmgStr }}</span></div>
+                <div style="height:11px;background:#e3d6b4;border:1px solid #cbb377;overflow:hidden"><div style="height:100%;width:{{ barEmg }}%;background:#6f7040"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px"><span style="color:#4a4126">Investments</span><span style="font-family:'Cormorant Garamond';font-weight:600;color:#2c2718">{{ storeInvestStr }}</span></div>
+                <div style="height:11px;background:#e3d6b4;border:1px solid #cbb377;overflow:hidden"><div style="height:100%;width:{{ barInvest }}%;background:#a37d2c"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px"><span style="color:#4a4126">Goals &amp; Vows</span><span style="font-family:'Cormorant Garamond';font-weight:600;color:#2c2718">{{ storeGoalsStr }}</span></div>
+                <div style="height:11px;background:#e3d6b4;border:1px solid #cbb377;overflow:hidden"><div style="height:100%;width:{{ barGoals }}%;background:#9c6b35"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:#f5edd6;border:1px solid #cbb377;padding:22px 24px;box-shadow:0 2px 6px rgba(60,45,15,.08)">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px">
+              <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:23px;color:#2c2718">The Ledger, of late</div>
+              <button onClick="{{ goLog }}" style="background:none;border:none;cursor:pointer;font-family:'EB Garamond';font-size:13px;color:#a37d2c;letter-spacing:1px;text-transform:uppercase">View all &rsaquo;</button>
+            </div>
+            <sc-for list="{{ txRecent }}" as="t" hint-placeholder-count="6">
+              <div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #e3d6b4">
+                <div style="width:8px;height:8px;border-radius:50%;flex-shrink:0;background:{{ t.dot }}"></div>
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:15px;color:#2c2718;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.desc }}</div>
+                  <div style="font-size:12px;color:#8a7d60">{{ t.category }} &middot; {{ t.dateStr }}</div>
+                </div>
+                <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:17px;color:{{ t.color }}">{{ t.amountStr }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div style="display:flex;flex-direction:column;gap:22px">
+          <div style="background:#2c2718;color:#f1e6c9;border:1px solid #87681f;padding:20px 22px;box-shadow:0 3px 8px rgba(60,45,15,.18)">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <div style="font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:#d8bd6e">The Talents</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#cbb377"><span style="width:7px;height:7px;border-radius:50%;background:#8fbf6f;display:inline-block;animation:bw-pulse 1.6s infinite"></span>Live</div>
+            </div>
+            <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:34px;color:#f6efda">{{ investValue2 }}</div>
+            <div style="font-size:14px;color:{{ dayChangeColor }};margin-top:2px">{{ dayChangeStr }} today &middot; {{ dayPctStr }}</div>
+            <div style="height:1px;background:#5a4f2a;margin:14px 0"></div>
+            <sc-for list="{{ topHoldings }}" as="h" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:10px;padding:6px 0">
+                <div style="width:46px;font-family:'Cormorant Garamond';font-weight:600;font-size:15px;color:#f1e6c9">{{ h.ticker }}</div>
+                <svg viewBox="0 0 120 28" preserveAspectRatio="none" style="flex:1;height:26px;display:block"><polyline points="{{ h.spark }}" fill="none" stroke="{{ h.sparkColor }}" strokeWidth="1.5" vectorEffect="non-scaling-stroke"></polyline></svg>
+                <div style="width:64px;text-align:right;font-size:13.5px;color:{{ h.dayColor }}">{{ h.dayStr }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="background:#f5edd6;border:1px solid #cbb377;padding:20px 22px;box-shadow:0 2px 6px rgba(60,45,15,.08)">
+            <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:22px;color:#2c2718;margin-bottom:3px">Tithe &amp; Giving</div>
+            <div style="font-size:13px;color:#6b5f44;font-style:italic;margin-bottom:14px">The firstfruits, set apart &mdash; {{ tpStr }}</div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span style="color:#4a4126">Given {{ givenStr }}</span><span style="color:#8a7d60">of {{ titheDueStr }} due</span></div>
+            <div style="height:12px;background:#e3d6b4;border:1px solid #cbb377;overflow:hidden"><div style="height:100%;width:{{ givePct }}%;background:linear-gradient(180deg,#b8923a,#9a7526)"></div></div>
+          </div>
+
+          <div style="background:#f5edd6;border:1px solid #cbb377;padding:20px 22px;box-shadow:0 2px 6px rgba(60,45,15,.08)">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px">
+              <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:22px;color:#2c2718">Goals in Progress</div>
+              <button onClick="{{ goGoals }}" style="background:none;border:none;cursor:pointer;font-family:'EB Garamond';font-size:13px;color:#a37d2c;letter-spacing:1px;text-transform:uppercase">More &rsaquo;</button>
+            </div>
+            <sc-for list="{{ goalView }}" as="g" hint-placeholder-count="3">
+              <div style="margin-bottom:13px">
+                <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px"><span style="color:#2c2718">{{ g.name }}</span><span style="color:#8a7d60">{{ g.pct }}%</span></div>
+                <div style="height:9px;background:#e3d6b4;border:1px solid #cbb377;overflow:hidden"><div style="height:100%;width:{{ g.pct }}%;background:{{ g.barColor }}"></div></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ========== EMERGENCY FUND ========== -->
+    <sc-if value="{{ isEmergency }}" hint-placeholder-val="{{ false }}">
+    <div>
+      <div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#a37d2c;margin-bottom:4px">Provision</div>
+      <h1 style="font-family:'Cormorant Garamond';font-weight:600;font-size:42px;color:#2c2718;margin:0">Emergency Refuge</h1>
+      <div style="display:flex;align-items:center;gap:14px;margin:14px 0 24px;color:#c9ad6a"><div style="height:1px;flex:1;background:linear-gradient(90deg,transparent,#c9ad6a)"></div><div style="width:8px;height:8px;transform:rotate(45deg);background:#a37d2c"></div><div style="height:1px;flex:1;background:linear-gradient(90deg,#c9ad6a,transparent)"></div></div>
+
+      <sc-if value="{{ showVerses }}" hint-placeholder-val="{{ false }}">
+      <div style="margin:0 0 26px;padding:20px 26px;background:#f1e6c9;border:1px solid #c9ad6a;box-shadow:0 0 0 3px #e7dcc1,0 0 0 4px #d8bd6e">
+        <span style="float:left;font-family:'Cormorant Garamond';font-weight:700;font-size:62px;line-height:42px;color:#a8553a;margin:4px 14px 0 0">T</span>
+        <p style="margin:0;font-style:italic;font-size:19.5px;line-height:1.55;color:#4a4126">here is treasure to be desired and oil in the dwelling of the wise; but a foolish man spendeth it up.</p>
+        <div style="clear:both;margin-top:8px;font-size:11.5px;letter-spacing:2.5px;text-transform:uppercase;color:#a37d2c">&mdash; Proverbs 21:20</div>
+      </div>
+      </sc-if>
+
+      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:22px">
+        <div style="background:#f5edd6;border:1px solid #cbb377;padding:26px;box-shadow:0 2px 6px rgba(60,45,15,.08);text-align:center">
+          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8a7d60">Gathered into the refuge</div>
+          <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:54px;color:#2c2718;line-height:1.1;margin:6px 0 2px">{{ emgSavedStr }}</div>
+          <div style="font-size:15px;color:#6b5f44;margin-bottom:22px">of {{ emgTargetStr }} target &middot; {{ emgRemainStr }} remaining</div>
+          <!-- vessel -->
+          <div style="max-width:230px;margin:0 auto 18px;height:160px;border:2px solid #a37d2c;border-top:none;border-radius:0 0 22px 22px;position:relative;overflow:hidden;background:#f3ead0">
+            <div style="position:absolute;left:0;right:0;bottom:0;height:{{ emgPct }}%;background:linear-gradient(180deg,#9aa35a,#6f7040)"></div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond';font-weight:700;font-size:30px;color:#2c2718;text-shadow:0 1px 0 rgba(246,239,218,.6)">{{ emgPct }}%</div>
+          </div>
+          <div style="font-size:13px;color:#8a7d60;font-style:italic">A wise vessel, kept full against the day of trouble.</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:22px">
+          <div style="background:#f5edd6;border:1px solid #cbb377;padding:22px 24px;box-shadow:0 2px 6px rgba(60,45,15,.08)">
+            <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:22px;color:#2c2718;margin-bottom:14px">Add to the refuge</div>
+            <form onSubmit="{{ emgDeposit }}">
+              <label style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#8a7d60;display:block;margin-bottom:5px">Amount</label>
+              <input ref="{{ emgRef }}" name="amt" type="number" step="0.01" placeholder="0.00" style="font-family:'EB Garamond';font-size:16px;padding:10px 12px;border:1px solid #cbb377;background:#fbf6e7;color:#2c2718;border-radius:2px;outline:none;width:100%;box-sizing:border-box;margin-bottom:14px">
+              <div style="display:flex;gap:10px">
+                <button type="submit" style="flex:1;background:linear-gradient(180deg,#b8923a,#9a7526);color:#f6efda;border:1px solid #87681f;padding:11px;font-family:'Cormorant Garamond';font-weight:600;font-size:17px;cursor:pointer;border-radius:2px">Deposit</button>
+                <button type="button" onClick="{{ emgWithdraw }}" style="flex:1;background:#f3ead0;color:#a8553a;border:1px solid #cbb377;padding:11px;font-family:'Cormorant Garamond';font-weight:600;font-size:17px;cursor:pointer;border-radius:2px">Withdraw</button>
+              </div>
+            </form>
+          </div>
+          <div style="background:#f1e6c9;border:1px solid #cbb377;padding:20px 22px">
+            <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:19px;color:#2c2718;margin-bottom:8px">The counsel of the ant</div>
+            <p style="margin:0;font-size:14.5px;line-height:1.6;color:#4a4126;font-style:italic">&ldquo;Go to the ant&hellip; which provideth her meat in the summer, and gathereth her food in the harvest.&rdquo; <span style="font-style:normal;color:#a37d2c">&mdash; Proverbs 6:6&ndash;8.</span> A common counsel is to keep three to six months of expenses in refuge.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ========== INCOME & EXPENSE ========== -->
+    <sc-if value="{{ isLog }}" hint-placeholder-val="{{ false }}">
+    <div>
+      <div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#a37d2c;margin-bottom:4px">The Ledger</div>
+      <h1 style="font-family:'Cormorant Garamond';font-weight:600;font-size:42px;color:#2c2718;margin:0">Income &amp; Expense</h1>
+      <div style="display:flex;align-items:center;gap:14px;margin:14px 0 24px;color:#c9ad6a"><div style="height:1px;flex:1;background:linear-gradient(90deg,transparent,#c9ad6a)"></div><div style="width:8px;height:8px;transform:rotate(45deg);background:#a37d2c"></div><div style="height:1px;flex:1;background:linear-gradient(90deg,#c9ad6a,transparent)"></div></div>
+
+      <sc-if value="{{ showVerses }}" hint-placeholder-val="{{ false }}">
+      <div style="margin:0 0 26px;padding:20px 26px;background:#f1e6c9;border:1px solid #c9ad6a;box-shadow:0 0 0 3px #e7dcc1,0 0 0 4px #d8bd6e">
+        <span style="float:left;font-family:'Cormorant Garamond';font-weight:700;font-size:62px;line-height:42px;color:#a8553a;margin:4px 14px 0 0">H</span>
+        <p style="margin:0;font-style:italic;font-size:19.5px;line-height:1.55;color:#4a4126">e that is faithful in that which is least is faithful also in much: and he that is unjust in the least is unjust also in much.</p>
+        <div style="clear:both;margin-top:8px;font-size:11.5px;letter-spacing:2.5px;text-transform:uppercase;color:#a37d2c">&mdash; Luke 16:10</div>
+      </div>
+      </sc-if>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px">
+        <div style="background:#f5edd6;border:1px solid #cbb377;padding:16px 18px"><div style="font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:#8a7d60">Income</div><div style="font-family:'Cormorant Garamond';font-weight:600;font-size:30px;color:#6f7040;margin-top:3px">{{ incomeStr }}</div></div>
+        <div style="background:#f5edd6;border:1px solid #cbb377;padding:16px 18px"><div style="font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:#8a7d60">Expense</div><div style="font-family:'Cormorant Garamond';font-weight:600;font-size:30px;color:#a8553a;margin-top:3px">{{ expenseStr }}</div></div>
+        <div style="background:#f5edd6;border:1px solid #cbb377;padding:16px 18px"><div style="font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:#8a7d60">Net</div><div style="font-family:'Cormorant Garamond';font-weight:600;font-size:30px;margin-top:3px;color:{{ netColor }}">{{ netStr }}</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1.7fr;gap:22px">
+        <div style="display:flex;flex-direction:column;gap:22px">
+          <div style="background:#f5edd6;border:1px solid #cbb377;padding:22px 24px;box-shadow:0 2px 6px rgba(60,45,15,.08)">
+            <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:22px;color:#2c2718;margin-bottom:16px">Record an entry</div>
+            <form onSubmit="{{ addTx }}">
+              <div style="display:flex;gap:10px;margin-bottom:12px">
+                <label style="flex:1;cursor:pointer"><input type="radio" name="type" value="income" style="margin-right:6px">Income</label>
+                <label style="flex:1;cursor:pointer"><input type="radio" name="type" value="expense" checked style="margin-right:6px">Expense</label>
+              </div>
+              <input name="desc" type="text" placeholder="Description" style="font-family:'EB Garamond';font-size:15px;padding:10px 12px;border:1px solid #cbb377;background:#fbf6e7;color:#2c2718;border-radius:2px;outline:none;width:100%;box-sizing:border-box;margin-bottom:10px">
+              <select name="category" style="font-family:'EB Garamond';font-size:15px;padding:10px 12px;border:1px solid #cbb377;background:#fbf6e7;color:#2c2718;border-radius:2px;outline:none;width:100%;box-sizing:border-box;margin-bottom:10px">
+                <option>General</option><option>Income</option><option>Giving</option><option>Food</option><option>Housing</option><option>Utilities</option><option>Transport</option><option>Health</option>
+              </select>
+              <div style="display:flex;gap:10px;margin-bottom:14px">
+                <input name="amount" type="number" step="0.01" placeholder="Amount" style="flex:1;font-family:'EB Garamond';font-size:15px;padding:10px 12px;border:1px solid #cbb377;background:#fbf6e7;color:#2c2718;border-radius:2px;outline:none;width:100%;box-sizing:border-box">
+                <input name="date" type="date" style="flex:1;font-family:'EB Garamond';font-size:15px;padding:9px 10px;border:1px solid #cbb377;background:#fbf6e7;color:#2c2718;border-radius:2px;outline:none;box-sizing:border-box">
+              </div>
+              <button type="submit" style="width:100%;background:linear-gradient(180deg,#b8923a,#9a7526);color:#f6efda;border:1px solid #87681f;padding:11px;font-family:'Cormorant Garamond';font-weight:600;font-size:17px;cursor:pointer;border-radius:2px">Inscribe entry</button>
+            </form>
+          </div>
+          <div style="background:#f5edd6;border:1px solid #cbb377;padding:22px 24px;box-shadow:0 2px 6px rgba(60,45,15,.08)">
+            <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:20px;color:#2c2718;margin-bottom:14px">Where it goes</div>
+            <sc-for list="{{ categoryView }}" as="c" hint-placeholder-count="5">
+              <div style="margin-bottom:12px">
+                <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px"><span style="color:#2c2718">{{ c.name }}</span><span style="color:#8a7d60">{{ c.valStr }}</span></div>
+                <div style="height:8px;background:#e3d6b4;border:1px solid #cbb377;overflow:hidden"><div style="height:100%;width:{{ c.pct }}%;background:{{ c.color }}"></div></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="background:#f5edd6;border:1px solid #cbb377;box-shadow:0 2px 6px rgba(60,45,15,.08);overflow:hidden">
+          <div style="display:flex;padding:14px 22px;background:#ebdfbe;border-bottom:1px solid #cbb377;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#8a7d60">
+            <div style="flex:1">Entry</div><div style="width:110px">Category</div><div style="width:80px">Date</div><div style="width:110px;text-align:right">Amount</div><div style="width:30px"></div>
+          </div>
+          <div style="max-height:520px;overflow-y:auto">
+            <sc-for list="{{ txAll }}" as="t" hint-placeholder-count="8">
+              <div style="display:flex;align-items:center;padding:12px 22px;border-bottom:1px solid #e3d6b4">
+                <div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:50%;background:{{ t.dot }};flex-shrink:0"></span><span style="font-size:15px;color:#2c2718;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.desc }}</span></div></div>
+                <div style="width:110px;font-size:13px;color:#8a7d60">{{ t.category }}</div>
+                <div style="width:80px;font-size:13px;color:#8a7d60">{{ t.dateStr }}</div>
+                <div style="width:110px;text-align:right;font-family:'Cormorant Garamond';font-weight:600;font-size:17px;color:{{ t.color }}">{{ t.amountStr }}</div>
+                <div style="width:30px;text-align:right"><button onClick="{{ t.onDelete }}" style="background:none;border:none;cursor:pointer;color:#bca878;font-size:18px;line-height:1">&times;</button></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ========== INVESTMENTS ========== -->
+    <sc-if value="{{ isInvest }}" hint-placeholder-val="{{ false }}">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px"><div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#a37d2c">The Talents</div><div style="display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#6f7040"><span style="width:7px;height:7px;border-radius:50%;background:#6f7040;display:inline-block;animation:bw-pulse 1.6s infinite"></span>Live market</div></div>
+      <h1 style="font-family:'Cormorant Garamond';font-weight:600;font-size:42px;color:#2c2718;margin:0">Investments</h1>
+      <div style="display:flex;align-items:center;gap:14px;margin:14px 0 24px;color:#c9ad6a"><div style="height:1px;flex:1;background:linear-gradient(90deg,transparent,#c9ad6a)"></div><div style="width:8px;height:8px;transform:rotate(45deg);background:#a37d2c"></div><div style="height:1px;flex:1;background:linear-gradient(90deg,#c9ad6a,transparent)"></div></div>
+
+      <sc-if value="{{ showVerses }}" hint-placeholder-val="{{ false }}">
+      <div style="margin:0 0 26px;padding:20px 26px;background:#f1e6c9;border:1px solid #c9ad6a;box-shadow:0 0 0 3px #e7dcc1,0 0 0 4px #d8bd6e">
+        <span style="float:left;font-family:'Cormorant Garamond';font-weight:700;font-size:62px;line-height:42px;color:#a8553a;margin:4px 14px 0 0">W</span>
+        <p style="margin:0;font-style:italic;font-size:19.5px;line-height:1.55;color:#4a4126">ell done, thou good and faithful servant: thou hast been faithful over a few things, I will make thee ruler over many things.</p>
+        <div style="clear:both;margin-top:8px;font-size:11.5px;letter-spacing:2.5px;text-transform:uppercase;color:#a37d2c">&mdash; Matthew 25:21</div>
+      </div>
+      </sc-if>
+
+      <div style="background:#2c2718;color:#f1e6c9;border:1px solid #87681f;padding:24px 26px;margin-bottom:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+        <div><div style="font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:#cbb377">Portfolio value</div><div style="font-family:'Cormorant Garamond';font-weight:600;font-size:38px;color:#f6efda">{{ investValue2 }}</div></div>
+        <div><div style="font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:#cbb377">Today</div><div style="font-family:'Cormorant Garamond';font-weight:600;font-size:38px;color:{{ dayChangeColor }}">{{ dayChangeStr }}</div><div style="font-size:13px;color:{{ dayChangeColor }}">{{ dayPctStr }}</div></div>
+        <div><div style="font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:#cbb377">Total gain</div><div style="font-family:'Cormorant Garamond';font-weight:600;font-size:38px;color:{{ investGainColor }}">{{ investGainStr }}</div></div>
+      </div>
+
+      <div style="background:#f5edd6;border:1px solid #cbb377;box-shadow:0 2px 6px rgba(60,45,15,.08);overflow:hidden">
+        <div style="display:flex;padding:14px 24px;background:#ebdfbe;border-bottom:1px solid #cbb377;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#8a7d60">
+          <div style="width:200px">Holding</div><div style="flex:1">Trend</div><div style="width:90px;text-align:right">Price</div><div style="width:80px;text-align:right">Today</div><div style="width:110px;text-align:right">Value</div><div style="width:90px;text-align:right">Gain</div>
+        </div>
+        <sc-for list="{{ holdingView }}" as="h" hint-placeholder-count="5">
+          <div style="display:flex;align-items:center;padding:14px 24px;border-bottom:1px solid #e3d6b4">
+            <div style="width:200px"><div style="font-family:'Cormorant Garamond';font-weight:600;font-size:18px;color:#2c2718">{{ h.ticker }}</div><div style="font-size:12.5px;color:#8a7d60">{{ h.name }} &middot; {{ h.shares }} sh</div></div>
+            <div style="flex:1;padding-right:16px"><svg viewBox="0 0 120 30" preserveAspectRatio="none" style="width:100%;height:30px;display:block"><polyline points="{{ h.spark }}" fill="none" stroke="{{ h.sparkColor }}" strokeWidth="1.5" vectorEffect="non-scaling-stroke"></polyline></svg></div>
+            <div style="width:90px;text-align:right;font-size:15px;color:#2c2718">{{ h.priceStr }}</div>
+            <div style="width:80px;text-align:right;font-size:14px;color:{{ h.dayColor }}">{{ h.dayStr }}</div>
+            <div style="width:110px;text-align:right;font-family:'Cormorant Garamond';font-weight:600;font-size:17px;color:#2c2718">{{ h.valueStr }}</div>
+            <div style="width:90px;text-align:right;font-size:14px;color:{{ h.totColor }}">{{ h.totStr }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size:12.5px;color:#8a7d60;font-style:italic;margin-top:12px;text-align:center">Prices shown are simulated for preview &mdash; ready to wire to a live market feed.</div>
+    </div>
+    </sc-if>
+
+    <!-- ========== DEBT ========== -->
+    <sc-if value="{{ isDebt }}" hint-placeholder-val="{{ false }}">
+    <div>
+      <div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#a37d2c;margin-bottom:4px">Release</div>
+      <h1 style="font-family:'Cormorant Garamond';font-weight:600;font-size:42px;color:#2c2718;margin:0">Debt Tracker</h1>
+      <div style="display:flex;align-items:center;gap:14px;margin:14px 0 24px;color:#c9ad6a"><div style="height:1px;flex:1;background:linear-gradient(90deg,transparent,#c9ad6a)"></div><div style="width:8px;height:8px;transform:rotate(45deg);background:#a37d2c"></div><div style="height:1px;flex:1;background:linear-gradient(90deg,#c9ad6a,transparent)"></div></div>
+
+      <sc-if value="{{ showVerses }}" hint-placeholder-val="{{ false }}">
+      <div style="margin:0 0 26px;padding:20px 26px;background:#f1e6c9;border:1px solid #c9ad6a;box-shadow:0 0 0 3px #e7dcc1,0 0 0 4px #d8bd6e">
+        <span style="float:left;font-family:'Cormorant Garamond';font-weight:700;font-size:62px;line-height:42px;color:#a8553a;margin:4px 14px 0 0">O</span>
+        <p style="margin:0;font-style:italic;font-size:19.5px;line-height:1.55;color:#4a4126">we no man any thing, but to love one another: for he that loveth another hath fulfilled the law.</p>
+        <div style="clear:both;margin-top:8px;font-size:11.5px;letter-spacing:2.5px;text-transform:uppercase;color:#a37d2c">&mdash; Romans 13:8</div>
+      </div>
+      </sc-if>
+
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:22px">
+        <div style="background:#2c2718;color:#f1e6c9;border:1px solid #87681f;padding:20px 24px"><div style="font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:#cbb377">Total owed</div><div style="font-family:'Cormorant Garamond';font-weight:600;font-size:40px;color:#f6efda">{{ debtTotalStr }}</div></div>
+        <div style="background:#f5edd6;border:1px solid #cbb377;padding:20px 24px"><div style="font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:#8a7d60">Obligations</div><div style="font-family:'Cormorant Garamond';font-weight:600;font-size:40px;color:#2c2718">{{ debtCount }}</div><div style="font-size:13px;color:#6b5f44;font-style:italic">The borrower is servant to the lender.</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:22px">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <sc-for list="{{ debtView }}" as="d" hint-placeholder-count="3">
+            <div style="background:#f5edd6;border:1px solid #cbb377;padding:20px 22px;box-shadow:0 2px 6px rgba(60,45,15,.08)">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+                <div><div style="font-family:'Cormorant Garamond';font-weight:600;font-size:21px;color:#2c2718">{{ d.name }}</div><div style="font-size:13px;color:#8a7d60">{{ d.aprStr }} APR &middot; min {{ d.minStr }}/mo &middot; {{ d.shareStr }} of total</div></div>
+                <div style="text-align:right"><div style="font-family:'Cormorant Garamond';font-weight:600;font-size:24px;color:#a8553a">{{ d.balanceStr }}</div></div>
+              </div>
+              <div style="height:9px;background:#e3d6b4;border:1px solid #cbb377;overflow:hidden;margin-bottom:14px"><div style="height:100%;width:{{ d.pct }}%;background:linear-gradient(180deg,#c06a4c,#a8553a)"></div></div>
+              <form onSubmit="{{ d.onPay }}" style="display:flex;gap:10px;align-items:center">
+                <input name="amt" type="number" step="0.01" placeholder="Payment amount" style="flex:1;font-family:'EB Garamond';font-size:14px;padding:8px 11px;border:1px solid #cbb377;background:#fbf6e7;color:#2c2718;border-radius:2px;outline:none;box-sizing:border-box">
+                <button type="submit" style="background:linear-gradient(180deg,#b8923a,#9a7526);color:#f6efda;border:1px solid #87681f;padding:8px 16px;font-family:'Cormorant Garamond';font-weight:600;font-size:15px;cursor:pointer;border-radius:2px">Pay</button>
+                <button type="button" onClick="{{ d.onDelete }}" style="background:#f3ead0;color:#a8553a;border:1px solid #cbb377;padding:8px 13px;font-size:14px;cursor:pointer;border-radius:2px">Settled</button>
+              </form>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="background:#f5edd6;border:1px solid #cbb377;padding:22px 24px;box-shadow:0 2px 6px rgba(60,45,15,.08);align-self:flex-start">
+          <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:22px;color:#2c2718;margin-bottom:16px">Add an obligation</div>
+          <form onSubmit="{{ addDebt }}">
+            <input name="name" type="text" placeholder="Name (e.g. Car loan)" style="font-family:'EB Garamond';font-size:15px;padding:10px 12px;border:1px solid #cbb377;background:#fbf6e7;color:#2c2718;border-radius:2px;outline:none;width:100%;box-sizing:border-box;margin-bottom:10px">
+            <input name="balance" type="number" step="0.01" placeholder="Balance" style="font-family:'EB Garamond';font-size:15px;padding:10px 12px;border:1px solid #cbb377;background:#fbf6e7;color:#2c2718;border-radius:2px;outline:none;width:100%;box-sizing:border-box;margin-bottom:10px">
+            <div style="display:flex;gap:10px;margin-bottom:14px">
+              <input name="apr" type="number" step="0.1" placeholder="APR %" style="flex:1;font-family:'EB Garamond';font-size:15px;padding:10px 12px;border:1px solid #cbb377;background:#fbf6e7;color:#2c2718;border-radius:2px;outline:none;width:100%;box-sizing:border-box">
+              <input name="min" type="number" step="1" placeholder="Min/mo" style="flex:1;font-family:'EB Garamond';font-size:15px;padding:10px 12px;border:1px solid #cbb377;background:#fbf6e7;color:#2c2718;border-radius:2px;outline:none;width:100%;box-sizing:border-box">
+            </div>
+            <button type="submit" style="width:100%;background:linear-gradient(180deg,#b8923a,#9a7526);color:#f6efda;border:1px solid #87681f;padding:11px;font-family:'Cormorant Garamond';font-weight:600;font-size:17px;cursor:pointer;border-radius:2px">Record obligation</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ========== GOALS ========== -->
+    <sc-if value="{{ isGoals }}" hint-placeholder-val="{{ false }}">
+    <div>
+      <div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#a37d2c;margin-bottom:4px">The Plans</div>
+      <h1 style="font-family:'Cormorant Garamond';font-weight:600;font-size:42px;color:#2c2718;margin:0">Goals &amp; Vows</h1>
+      <div style="display:flex;align-items:center;gap:14px;margin:14px 0 24px;color:#c9ad6a"><div style="height:1px;flex:1;background:linear-gradient(90deg,transparent,#c9ad6a)"></div><div style="width:8px;height:8px;transform:rotate(45deg);background:#a37d2c"></div><div style="height:1px;flex:1;background:linear-gradient(90deg,#c9ad6a,transparent)"></div></div>
+
+      <sc-if value="{{ showVerses }}" hint-placeholder-val="{{ false }}">
+      <div style="margin:0 0 26px;padding:20px 26px;background:#f1e6c9;border:1px solid #c9ad6a;box-shadow:0 0 0 3px #e7dcc1,0 0 0 4px #d8bd6e">
+        <span style="float:left;font-family:'Cormorant Garamond';font-weight:700;font-size:62px;line-height:42px;color:#a8553a;margin:4px 14px 0 0">F</span>
+        <p style="margin:0;font-style:italic;font-size:19.5px;line-height:1.55;color:#4a4126">or which of you, intending to build a tower, sitteth not down first, and counteth the cost, whether he have sufficient to finish it?</p>
+        <div style="clear:both;margin-top:8px;font-size:11.5px;letter-spacing:2.5px;text-transform:uppercase;color:#a37d2c">&mdash; Luke 14:28</div>
+      </div>
+      </sc-if>
+
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:22px">
+        <sc-for list="{{ goalView }}" as="g" hint-placeholder-count="3">
+          <div style="background:#f5edd6;border:1px solid #cbb377;padding:22px 24px;box-shadow:0 2px 6px rgba(60,45,15,.08)">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
+              <div><div style="font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:#a37d2c">{{ g.kind }}</div><div style="font-family:'Cormorant Garamond';font-weight:600;font-size:23px;color:#2c2718">{{ g.name }}</div></div>
+              <button onClick="{{ g.onDelete }}" style="background:none;border:none;cursor:pointer;color:#bca878;font-size:18px;line-height:1">&times;</button>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:8px;margin:6px 0 12px"><span style="font-family:'Cormorant Garamond';font-weight:600;font-size:30px;color:#2c2718">{{ g.savedStr }}</span><span style="font-size:14px;color:#8a7d60">of {{ g.targetStr }}</span></div>
+            <div style="height:11px;background:#e3d6b4;border:1px solid #cbb377;overflow:hidden;margin-bottom:8px"><div style="height:100%;width:{{ g.pct }}%;background:{{ g.barColor }}"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:#6b5f44;margin-bottom:14px"><span>{{ g.pct }}% gathered &middot; {{ g.remainStr }} to go</span><span>by {{ g.deadlineStr }}</span></div>
+            <form onSubmit="{{ g.onContribute }}" style="display:flex;gap:10px">
+              <input name="amt" type="number" step="0.01" placeholder="Add to goal" style="flex:1;font-family:'EB Garamond';font-size:14px;padding:8px 11px;border:1px solid #cbb377;background:#fbf6e7;color:#2c2718;border-radius:2px;outline:none;box-sizing:border-box">
+              <button type="submit" style="background:linear-gradient(180deg,#b8923a,#9a7526);color:#f6efda;border:1px solid #87681f;padding:8px 18px;font-family:'Cormorant Garamond';font-weight:600;font-size:15px;cursor:pointer;border-radius:2px">Gather</button>
+            </form>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="background:#f1e6c9;border:1px solid #cbb377;padding:22px 24px;box-shadow:0 2px 6px rgba(60,45,15,.08)">
+        <div style="font-family:'Cormorant Garamond';font-weight:600;font-size:22px;color:#2c2718;margin-bottom:16px">Set a new goal or vow</div>
+        <form onSubmit="{{ addGoal }}" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;align-items:center">
+          <input name="name" type="text" placeholder="Goal name (e.g. House deposit)" style="font-family:'EB Garamond';font-size:15px;padding:10px 12px;border:1px solid #cbb377;background:#fbf6e7;color:#2c2718;border-radius:2px;outline:none;box-sizing:border-box">
+          <select name="kind" style="font-family:'EB Garamond';font-size:15px;padding:10px 12px;border:1px solid #cbb377;background:#fbf6e7;color:#2c2718;border-radius:2px;outline:none;box-sizing:border-box"><option>House</option><option>Holiday</option><option>Vehicle</option><option>Giving</option><option>Family</option><option>Goal</option></select>
+          <input name="target" type="number" step="0.01" placeholder="Target" style="font-family:'EB Garamond';font-size:15px;padding:10px 12px;border:1px solid #cbb377;background:#fbf6e7;color:#2c2718;border-radius:2px;outline:none;box-sizing:border-box">
+          <input name="saved" type="number" step="0.01" placeholder="Saved" style="font-family:'EB Garamond';font-size:15px;padding:10px 12px;border:1px solid #cbb377;background:#fbf6e7;color:#2c2718;border-radius:2px;outline:none;box-sizing:border-box">
+          <input name="deadline" type="date" style="font-family:'EB Garamond';font-size:14px;padding:9px 10px;border:1px solid #cbb377;background:#fbf6e7;color:#2c2718;border-radius:2px;outline:none;box-sizing:border-box">
+          <button type="submit" style="grid-column:1/-1;background:linear-gradient(180deg,#b8923a,#9a7526);color:#f6efda;border:1px solid #87681f;padding:11px;font-family:'Cormorant Garamond';font-weight:600;font-size:17px;cursor:pointer;border-radius:2px;margin-top:4px">Establish goal</button>
+        </form>
+      </div>
+    </div>
+    </sc-if>
+
+  </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showVerses&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;tithePercent&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:10,&quot;min&quot;:0,&quot;max&quot;:50,&quot;tsType&quot;:&quot;number&quot;},&quot;liveTicker&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.emgRef = React.createRef();
+    this.curLocale = { USD:'en-US', GBP:'en-GB', EUR:'de-DE', CAD:'en-CA', AUD:'en-AU', JPY:'ja-JP', INR:'en-IN', ZAR:'en-ZA', NGN:'en-NG', BRL:'pt-BR' };
+    const saved = this.load();
+    this.state = Object.assign(this.defaults(), saved || {}, { active: 'dashboard' });
+  }
+
+  defaults(){
+    const t = (d, type, desc, category, amount) => ({ id: Math.floor(Math.random()*1e9), date: d, type, desc, category, amount });
+    return {
+      currency: 'USD',
+      transactions: [
+        t('2026-06-14','income','Salary','Income',4200),
+        t('2026-06-13','expense','Tithe to church','Giving',420),
+        t('2026-06-12','expense','Groceries','Food',142.5),
+        t('2026-06-11','expense','Electric bill','Utilities',88.2),
+        t('2026-06-10','income','Freelance design','Income',650),
+        t('2026-06-09','expense','Fuel','Transport',54.3),
+        t('2026-06-07','expense','Rent','Housing',1350),
+        t('2026-06-05','expense','Offering to the poor','Giving',60)
+      ],
+      emergency: { target: 15000, saved: 8400 },
+      debts: [
+        { id: 1, name: 'Student Loan', balance: 9200, apr: 4.5, min: 140 },
+        { id: 2, name: 'Car Loan', balance: 6100, apr: 6.2, min: 210 },
+        { id: 3, name: 'Credit Card', balance: 1850, apr: 19.9, min: 55 }
+      ],
+      goals: [
+        { id: 11, name: 'House Deposit', target: 40000, saved: 12500, deadline: '2028-01-01', kind: 'House' },
+        { id: 12, name: 'Holy Land Pilgrimage', target: 6000, saved: 2200, deadline: '2027-03-01', kind: 'Holiday' },
+        { id: 13, name: 'New Car Fund', target: 18000, saved: 4100, deadline: '2027-09-01', kind: 'Vehicle' }
+      ],
+      holdings: [
+        { ticker: 'VOO', name: 'S&P 500 Index', shares: 12, price: 498.2, basis: 430, prevClose: 495.1 },
+        { ticker: 'AAPL', name: 'Apple Inc.', shares: 20, price: 214.5, basis: 180, prevClose: 213.0 },
+        { ticker: 'MSFT', name: 'Microsoft', shares: 8, price: 452.3, basis: 390, prevClose: 450.0 },
+        { ticker: 'BND', name: 'Total Bond Mkt', shares: 30, price: 72.8, basis: 75, prevClose: 72.9 },
+        { ticker: 'GLD', name: 'Gold Trust', shares: 5, price: 218.4, basis: 190, prevClose: 217.5 }
+      ].map(h => Object.assign({}, h, { hist: [h.prevClose, h.price] }))
+    };
+  }
+
+  load(){ try { const r = localStorage.getItem('biblicalWealth'); return r ? JSON.parse(r) : null; } catch(e){ return null; } }
+  persist = () => { try { const { transactions, emergency, debts, goals, holdings, currency } = this.state; localStorage.setItem('biblicalWealth', JSON.stringify({ transactions, emergency, debts, goals, holdings, currency })); } catch(e){} };
+  setCurrency = (e) => this.setState({ currency: e.target.value }, this.persist);
+  fmt(n, dp){ const c = this.state.currency || 'USD'; try { return new Intl.NumberFormat(this.curLocale[c] || 'en-US', { style:'currency', currency:c, minimumFractionDigits:dp, maximumFractionDigits:dp }).format(n); } catch(e){ return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits:dp, maximumFractionDigits:dp }); } }
+
+  componentDidMount(){ this.timer = setInterval(this.tick, 2200); }
+  componentWillUnmount(){ clearInterval(this.timer); }
+
+  tick = () => {
+    if (this.props && this.props.liveTicker === false) return;
+    this.setState(s => ({
+      holdings: s.holdings.map(h => {
+        const drift = (Math.random() - 0.5) * 0.011;
+        let p = Math.max(0.5, h.price * (1 + drift));
+        p = Math.round(p * 100) / 100;
+        const hist = [...(h.hist || [h.price]), p].slice(-26);
+        return Object.assign({}, h, { price: p, hist });
+      })
+    }));
+  };
+
+  today(){ return new Date().toISOString().slice(0,10); }
+  m0(n){ return this.fmt(Math.round(n), 0); }
+  m2(n){ return this.fmt(n, 2); }
+  dstr(s){ if(!s) return '—'; try { return new Date(s + 'T00:00:00').toLocaleDateString('en-US', { month:'short', day:'numeric' }); } catch(e){ return s; } }
+
+  setActive = (k) => this.setState({ active: k });
+
+  addTx = (e) => {
+    e.preventDefault();
+    const f = e.target.elements;
+    const amt = parseFloat(f.amount.value);
+    if (!amt) return;
+    const tx = { id: Date.now(), type: f.type.value || 'expense', desc: f.desc.value || '(untitled)', category: f.category.value || 'General', amount: Math.abs(amt), date: f.date.value || this.today() };
+    this.setState(s => ({ transactions: [tx, ...s.transactions] }), this.persist);
+    e.target.reset();
+  };
+  deleteTx = (id) => this.setState(s => ({ transactions: s.transactions.filter(t => t.id !== id) }), this.persist);
+
+  emgDeposit = (e) => {
+    e.preventDefault();
+    const v = parseFloat(this.emgRef.current.value);
+    if (!v) return;
+    this.setState(s => ({ emergency: Object.assign({}, s.emergency, { saved: Math.round((s.emergency.saved + Math.abs(v)) * 100) / 100 }) }), this.persist);
+    this.emgRef.current.value = '';
+  };
+  emgWithdraw = () => {
+    const v = parseFloat(this.emgRef.current.value);
+    if (!v) return;
+    this.setState(s => ({ emergency: Object.assign({}, s.emergency, { saved: Math.max(0, Math.round((s.emergency.saved - Math.abs(v)) * 100) / 100) }) }), this.persist);
+    this.emgRef.current.value = '';
+  };
+
+  addGoal = (e) => {
+    e.preventDefault();
+    const f = e.target.elements;
+    const target = parseFloat(f.target.value);
+    if (!target) return;
+    const g = { id: Date.now(), name: f.name.value || 'New Goal', target: Math.abs(target), saved: parseFloat(f.saved.value) || 0, deadline: f.deadline.value || '', kind: f.kind.value || 'Goal' };
+    this.setState(s => ({ goals: [...s.goals, g] }), this.persist);
+    e.target.reset();
+  };
+  deleteGoal = (id) => this.setState(s => ({ goals: s.goals.filter(g => g.id !== id) }), this.persist);
+  contributeGoal = (id, v) => this.setState(s => ({ goals: s.goals.map(g => g.id === id ? Object.assign({}, g, { saved: Math.round((g.saved + v) * 100) / 100 }) : g) }), this.persist);
+
+  addDebt = (e) => {
+    e.preventDefault();
+    const f = e.target.elements;
+    const bal = parseFloat(f.balance.value);
+    if (!bal) return;
+    const d = { id: Date.now(), name: f.name.value || 'New Debt', balance: Math.abs(bal), apr: parseFloat(f.apr.value) || 0, min: parseFloat(f.min.value) || 0 };
+    this.setState(s => ({ debts: [...s.debts, d] }), this.persist);
+    e.target.reset();
+  };
+  deleteDebt = (id) => this.setState(s => ({ debts: s.debts.filter(d => d.id !== id) }), this.persist);
+  payDebt = (id, v) => this.setState(s => ({ debts: s.debts.map(d => d.id === id ? Object.assign({}, d, { balance: Math.max(0, Math.round((d.balance - v) * 100) / 100) }) : d) }), this.persist);
+
+  spark(hist){
+    const w = 120, hgt = 30;
+    if (!hist || hist.length < 2) return '';
+    const mn = Math.min(...hist), mx = Math.max(...hist);
+    const rng = (mx - mn) || 1;
+    return hist.map((v, i) => {
+      const x = (i / (hist.length - 1)) * w;
+      const y = hgt - ((v - mn) / rng) * (hgt - 4) - 2;
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+  }
+
+  renderVals(){
+    const s = this.state, P = this.props || {};
+    const showVerses = P.showVerses !== false;
+    const tp = (P.tithePercent == null ? 10 : P.tithePercent);
+    const POS = '#6f7040', NEG = '#a8553a';
+
+    const tx = s.transactions;
+    const income = tx.filter(t => t.type === 'income').reduce((a, b) => a + b.amount, 0);
+    const expense = tx.filter(t => t.type === 'expense').reduce((a, b) => a + b.amount, 0);
+    const net = income - expense;
+    const investValue = s.holdings.reduce((a, h) => a + h.shares * h.price, 0);
+    const investCost = s.holdings.reduce((a, h) => a + h.shares * h.basis, 0);
+    const investGain = investValue - investCost;
+    const dayChange = s.holdings.reduce((a, h) => a + h.shares * (h.price - h.prevClose), 0);
+    const dayBase = s.holdings.reduce((a, h) => a + h.shares * h.prevClose, 0) || 1;
+    const debtTotal = s.debts.reduce((a, d) => a + d.balance, 0);
+    const goalsSaved = s.goals.reduce((a, g) => a + g.saved, 0);
+    const emg = s.emergency;
+    const assets = (emg.saved + investValue + goalsSaved) || 1;
+    const netWorth = emg.saved + investValue + goalsSaved - debtTotal;
+    const given = tx.filter(t => t.category === 'Giving').reduce((a, b) => a + b.amount, 0);
+    const titheDue = income * (tp / 100);
+    const givePct = titheDue > 0 ? Math.min(100, Math.round((given / titheDue) * 100)) : 0;
+
+    const base = [
+      { key: 'dashboard', label: 'The Storehouse', sub: 'Overview' },
+      { key: 'emergency', label: 'Emergency Fund', sub: 'Provision' },
+      { key: 'log', label: 'Income & Expense', sub: 'The Ledger' },
+      { key: 'invest', label: 'Investments', sub: 'The Talents' },
+      { key: 'debt', label: 'Debt Tracker', sub: 'Release' },
+      { key: 'goals', label: 'Goals & Vows', sub: 'The Plans' }
+    ];
+    const navItems = base.map(n => {
+      const a = s.active === n.key;
+      return Object.assign({}, n, {
+        onClick: () => this.setActive(n.key),
+        style: { display:'flex', flexDirection:'column', gap:'1px', width:'100%', textAlign:'left', border:'none', cursor:'pointer', padding:'10px 16px 10px 19px', background: a ? 'rgba(163,125,44,0.14)' : 'transparent', borderLeft: a ? '3px solid #a37d2c' : '3px solid transparent' },
+        labelStyle: { fontFamily:"'Cormorant Garamond',serif", fontSize:'19px', fontWeight: a ? 700 : 600, color: a ? '#2c2718' : '#5a4f37', letterSpacing:'0.3px' },
+        subStyle: { fontSize:'10.5px', letterSpacing:'1.6px', textTransform:'uppercase', color: a ? '#a37d2c' : '#9a8d6e' }
+      });
+    });
+
+    const mapTx = (t) => ({ id: t.id, desc: t.desc, category: t.category, dateStr: this.dstr(t.date), amountStr: (t.type === 'income' ? '+ ' : '\u2212 ') + this.m2(t.amount), color: t.type === 'income' ? POS : NEG, dot: t.type === 'income' ? POS : NEG, onDelete: () => this.deleteTx(t.id) });
+    const sortTx = [...tx].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id));
+    const txAll = sortTx.map(mapTx);
+    const txRecent = txAll.slice(0, 6);
+
+    const catMap = {};
+    tx.filter(t => t.type === 'expense').forEach(t => { catMap[t.category] = (catMap[t.category] || 0) + t.amount; });
+    const palette = ['#6f7040', '#a8553a', '#a37d2c', '#8a7d60', '#9c6b35', '#5f6b6b'];
+    const cats = Object.keys(catMap).map(k => ({ name: k, val: catMap[k] })).sort((a, b) => b.val - a.val);
+    const catTotal = cats.reduce((a, c) => a + c.val, 0) || 1;
+    const categoryView = cats.slice(0, 6).map((c, i) => ({ name: c.name, valStr: this.m2(c.val), pct: Math.round(c.val / catTotal * 100), color: palette[i % palette.length] }));
+
+    const goalView = s.goals.map(g => {
+      const pct = g.target > 0 ? Math.min(100, Math.round(g.saved / g.target * 100)) : 0;
+      return { id: g.id, name: g.name, kind: g.kind, pct, savedStr: this.m0(g.saved), targetStr: this.m0(g.target), remainStr: this.m0(Math.max(0, g.target - g.saved)), deadlineStr: this.dstr(g.deadline), barColor: pct >= 100 ? POS : '#a37d2c',
+        onContribute: (e) => { e.preventDefault(); const v = parseFloat(e.target.elements.amt.value); if (!v) return; this.contributeGoal(g.id, Math.abs(v)); e.target.reset(); },
+        onDelete: () => this.deleteGoal(g.id) };
+    });
+
+    const debtMax = Math.max(...s.debts.map(d => d.balance), 1);
+    const debtView = s.debts.map(d => ({ id: d.id, name: d.name, balanceStr: this.m2(d.balance), aprStr: d.apr + '%', minStr: this.m0(d.min), pct: Math.round(d.balance / debtMax * 100), shareStr: Math.round(d.balance / (debtTotal || 1) * 100) + '%',
+      onPay: (e) => { e.preventDefault(); const v = parseFloat(e.target.elements.amt.value); if (!v) return; this.payDebt(d.id, Math.abs(v)); e.target.reset(); },
+      onDelete: () => this.deleteDebt(d.id) }));
+
+    const holdingView = s.holdings.map(h => {
+      const val = h.shares * h.price;
+      const dc = h.price - h.prevClose;
+      const dpct = dc / h.prevClose * 100;
+      const tot = h.shares * (h.price - h.basis);
+      return { ticker: h.ticker, name: h.name, shares: h.shares, priceStr: this.m2(h.price), valueStr: this.m2(val), dayStr: (dc >= 0 ? '\u25B2 ' : '\u25BC ') + Math.abs(dpct).toFixed(2) + '%', dayColor: dc >= 0 ? POS : NEG, totStr: (tot >= 0 ? '+' : '\u2212') + this.m0(Math.abs(tot)), totColor: tot >= 0 ? POS : NEG, spark: this.spark(h.hist), sparkColor: dc >= 0 ? POS : NEG };
+    });
+    const topHoldings = holdingView.slice(0, 3);
+
+    return {
+      showVerses, tpStr: tp + '%',
+      isDashboard: s.active === 'dashboard', isEmergency: s.active === 'emergency', isLog: s.active === 'log', isInvest: s.active === 'invest', isDebt: s.active === 'debt', isGoals: s.active === 'goals',
+      navItems, goLog: () => this.setActive('log'), goGoals: () => this.setActive('goals'),
+      currency: s.currency || 'USD', setCurrency: this.setCurrency,
+      netWorthStr: this.m0(netWorth), incomeStr: this.m0(income), expenseStr: this.m0(expense), netStr: (net >= 0 ? '+' : '\u2212') + this.m0(Math.abs(net)), netColor: net >= 0 ? POS : NEG,
+      emgSavedStr: this.m0(emg.saved), emgTargetStr: this.m0(emg.target), emgPct: emg.target > 0 ? Math.min(100, Math.round(emg.saved / emg.target * 100)) : 0, emgRemainStr: this.m0(Math.max(0, emg.target - emg.saved)),
+      debtTotalStr: this.m0(debtTotal), debtCount: s.debts.length,
+      investValue2: this.m2(investValue), investGainStr: (investGain >= 0 ? '+' : '\u2212') + this.m0(Math.abs(investGain)), investGainColor: investGain >= 0 ? POS : NEG,
+      dayChangeStr: (dayChange >= 0 ? '+' : '\u2212') + this.m2(Math.abs(dayChange)), dayChangeColor: dayChange >= 0 ? POS : NEG, dayPctStr: (dayChange >= 0 ? '\u25B2 ' : '\u25BC ') + Math.abs(dayChange / dayBase * 100).toFixed(2) + '%',
+      titheDueStr: this.m0(titheDue), givenStr: this.m0(given), givePct,
+      storeEmgStr: this.m0(emg.saved), storeInvestStr: this.m0(investValue), storeGoalsStr: this.m0(goalsSaved),
+      barEmg: Math.round(emg.saved / assets * 100), barInvest: Math.round(investValue / assets * 100), barGoals: Math.round(goalsSaved / assets * 100),
+      txRecent, txAll, categoryView, goalView, debtView, holdingView, topHoldings,
+      emgRef: this.emgRef, emgDeposit: this.emgDeposit, emgWithdraw: this.emgWithdraw,
+      addTx: this.addTx, addGoal: this.addGoal, addDebt: this.addDebt
+    };
+  }
+}
+</script>
+</body>
+</html>
